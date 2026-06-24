@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Cookie Order Form</title>
+  <style>
+    body {
+  font-family: Arial, sans-serif;
+  background: #FFF8E7;
+  padding: 20px;
+}
+
+form {
+  background: #F5E6CC; 
+  padding: 20px;
+  max-width: 550px;
+  margin: auto;
+  border-radius: 8px;
+  box-shadow: 0 0 10px rgba(111, 78, 55, 0.2);
+  border: 2px solid #D2A679; 
+}
+
+h1 {
+  text-align: center;
+  color: #6F4E37; 
+  margin-bottom: 10px;
+}
+
+hr {
+  border: 1px solid #D2A679;
+}
+
+label {
+  display: block;
+  margin-top: 15px;
+  font-weight: bold;
+  color: #5C4033; 
+}
+
+input[type="text"],
+input[type="tel"],
+input[type="number"],
+select,
+textarea {
+  width: 100%;
+  padding: 8px;
+  padding-left: 12px;
+  margin-top: 5px;
+  border-radius: 15px;
+  border: 1px solid #D2A679;
+  box-sizing: border-box;
+  background: #FFFDF7;
+}
+
+fieldset {
+  margin-top: 20px;
+  padding: 10px;
+  border-radius: 5px;
+  border: 1px solid #D2A679;
+}
+
+legend {
+  color: #6F4E37;
+  font-weight: bold;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  background: #C68E5A; 
+  color: white;
+  border: none;
+  border-radius: 15px;
+  cursor: pointer;
+  font-weight: bold;
+  display: inline-block;
+  
+}
+
+button:hover {
+  background: #A97142; 
+}
+.button-container {
+  text-align: center;
+}
+
+  </style>
+</head>
+<body>
+
+<form id="cookieOrderForm">
+  <h1>🍪Cookie Order Form🍪</h1>
+  <hr>
+
+  <label for="customerName">Customer Name</label>
+  <input type="text" id="customerName" name="customerName" required placeholder="Last Name, First Name">
+
+  <label for="contactNumber">Contact Number</label>
+  <input type="tel" id="contactNumber" name="contactNumber" required placeholder="+63">
+
+  <label for="cookieFlavor">Cookie Flavor</label>
+  <select id="cookieFlavor" name="cookieFlavor" required>
+    <option value="">Select a Flavor</option>
+    <option value="Chocolate Chip">Chocolate Chip</option>
+    <option value="Double Chocolate">Double Chocolate</option>
+    <option value="Oatmeal Raisin">Oatmeal Raisin</option>
+    <option value="Peanut Butter">Peanut Butter</option>
+    <option value="Red Velvet">Red Velvet</option>
+  </select>
+
+  <label for="quantity">Quantity (dozens)</label>
+  <input type="number" id="quantity" name="quantity" min="1" required placeholder="1">
+
+  <fieldset>
+    <legend>Order Type</legend>
+
+    <label>
+      <input type="radio" name="orderType" value="Pickup" required >
+      Pickup
+    </label>
+
+    <label>
+      <input type="radio" name="orderType" value="Delivery">
+      Delivery
+    </label>
+  </fieldset>
+
+  <label for="address">Delivery Address (if applicable)</label>
+  <textarea id="address" name="address" rows="3" placeholder="blk, lot, barangay, city"></textarea>
+
+  <label for="specialInstructions">Special Instructions</label>
+  <textarea id="specialInstructions" name="specialInstructions" rows="4"></textarea>
+
+  <div class="button-container">
+  <button type="submit">Place Order</button>
+</div>
+</form>
+
+<script>
+  const scriptURL = 'https://script.google.com/macros/s/AKfycbzRinF5RWBNq1EuKtFxPzEB-Jm3e5nAlff5H8z1gqpe3uyAaQjPnEw5llYJ0S8EctncRA/exec';
+  const form = document.getElementById('cookieOrderForm');
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    fetch(scriptURL, {
+      method: 'POST',
+      body: new FormData(form)
+    })
+    .then(response => {
+      alert("Form submitted successfully!");
+      form.reset();
+    })
+    .catch(error => alert('Error! ' + error.message));
+  });
+</script>
+
+</body>
+</html>
+
